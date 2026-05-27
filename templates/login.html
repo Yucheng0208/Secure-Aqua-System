@@ -67,6 +67,21 @@ body::before {
   text-align: center;
   margin-bottom: 2.5rem;
 }
+
+.brand-logo-img {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 0.6rem;
+  width: 120px; height: 120px;
+}
+.brand-logo-img img {
+  width: 100%; height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 18px rgba(0,212,255,0.5));
+  animation: pulse 3s ease-in-out infinite;
+}
+
 .brand-logo {
   width: 72px; height: 72px;
   margin: 0 auto 1rem;
@@ -244,14 +259,16 @@ input:focus {
 
 <div class="login-wrap">
   <div class="brand">
-    <div class="brand-logo">🐟</div>
-    <h1>AQUA OS</h1>
+    <div class="brand-logo-img"><img src="/static/logo.png" alt="AquaOS Logo"></div>
     <p>Intelligent Aquarium System · ZeroTier</p>
   </div>
 
   <div class="card">
     {% if error %}
-    <div class="error-msg">⚠ {{ error }}</div>
+    <div class="error-msg" style="display:flex;align-items:center;gap:0.5rem"><span style="display:inline-flex;width:18px;height:18px;flex-shrink:0;color:var(--accent3)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+  <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+</svg></span> {{ error }}</div>
     {% endif %}
 
     <form method="POST">
@@ -267,7 +284,11 @@ input:focus {
     </form>
 
     <div class="hint">
-      <a onclick="document.getElementById('infoModal').classList.add('active')">📋 查看系統功能說明</a>
+      <a onclick="document.getElementById('infoModal').classList.add('active')" style="display:inline-flex;align-items:center;gap:0.4rem"><span style="display:inline-flex;width:15px;height:15px;flex-shrink:0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+  <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+  <line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/>
+</svg></span> 查看系統功能說明</a>
     </div>
   </div>
   <div class="version-tag">AQUA OS v2.6 · POWERED BY ZEROTIER</div>
@@ -276,19 +297,56 @@ input:focus {
 <!-- Info Modal -->
 <div class="modal-overlay" id="infoModal">
   <div class="modal">
-    <button class="modal-close" onclick="document.getElementById('infoModal').classList.remove('active')">✕</button>
-    <h2>🐠 AquaOS 系統功能說明</h2>
+    <button class="modal-close" onclick="document.getElementById('infoModal').classList.remove('active')">x</button>
+    <h2 style="display:flex;align-items:center;gap:0.6rem"><span style="display:inline-flex;width:22px;height:22px;flex-shrink:0;color:var(--accent)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M3 12 C3 12 1 9 1 7 C4 7 7 8.5 9 10"/>
+  <path d="M9 10 C10 8 12 6 16 5 C18 9 18 15 16 19 C12 18 10 16 9 14"/>
+  <path d="M9 14 C7 15.5 4 17 1 17 C1 15 3 12 3 12"/>
+  <circle cx="16" cy="10" r="1" fill="currentColor" stroke="none"/>
+</svg></span> AquaOS 系統功能說明</h2>
     <ul class="feature-list">
-      <li><span class="feature-icon">🌡️</span><span><strong>環境監控</strong>：即時顯示室溫、水溫、溫控系統溫度，搭配賽車儀表板視覺化呈現。</span></li>
-      <li><span class="feature-icon">❄️</span><span><strong>溫度控制</strong>：製冷與加熱各自支援手動／自動兩種模式，自動模式依水溫閾值觸發。</span></li>
-      <li><span class="feature-icon">💡</span><span><strong>燈光管理</strong>：手動開關、定時排程（自訂開燈/關燈時間）、自動感光模式三種。</span></li>
-      <li><span class="feature-icon">🍤</span><span><strong>自動投餵</strong>：定時（可多組排程）+ 定量，也可手動指定份量，並透過滑竿控制投餵器 X/Y 座標。</span></li>
-      <li><span class="feature-icon">🌊</span><span><strong>抽水換水</strong>：抽水馬達開關、換水量與週期自訂，可一鍵啟動換水流程。</span></li>
-      <li><span class="feature-icon">🔌</span><span><strong>三組插座</strong>：獨立控制三組智慧插座，狀態即時顯示。</span></li>
-      <li><span class="feature-icon">📡</span><span><strong>ZeroTier 網路</strong>：自動偵測當前 ZeroTier IP 與 Network ID，顯示於儀表板。</span></li>
-      <li><span class="feature-icon">🎥</span><span><strong>YOLO 視覺辨識</strong>：即時影像串流 + 魚隻計數，無攝影機時顯示黑屏。</span></li>
-      <li><span class="feature-icon">⚡</span><span><strong>電能監控</strong>：即時功率(W)與累計用電量(kWh)，支援模擬模式與實體感測兩種。</span></li>
-      <li><span class="feature-icon">📋</span><span><strong>操作日誌</strong>：記錄所有操作，可依類別篩選查詢。</span></li>
+      <li><span class="feature-icon" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;flex-shrink:0;color:var(--accent)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>
+</svg></span><span><strong>環境監控</strong>：即時顯示室溫、水溫、溫控系統溫度，搭配賽車儀表板視覺化呈現。</span></li>
+      <li><span class="feature-icon" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;flex-shrink:0;color:var(--accent)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/>
+  <path d="M20 16l-4-4 4-4M4 8l4 4-4 4M16 4l-4 4-4-4M8 20l4-4 4 4"/>
+</svg></span><span><strong>溫度控制</strong>：製冷與加熱各自支援手動／自動兩種模式，自動模式依水溫閾值觸發。</span></li>
+      <li><span class="feature-icon" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;flex-shrink:0;color:var(--accent)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="9" y1="18" x2="15" y2="18"/><line x1="10" y1="22" x2="14" y2="22"/>
+  <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/>
+</svg></span><span><strong>燈光管理</strong>：手動開關、定時排程（自訂開燈/關燈時間）、自動感光模式三種。</span></li>
+      <li><span class="feature-icon" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;flex-shrink:0;color:var(--accent)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+  <line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/>
+</svg></span><span><strong>自動投餵</strong>：定時（可多組排程）+ 定量，也可手動指定份量，並透過滑竿控制投餵器 X/Y 座標。</span></li>
+      <li><span class="feature-icon" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;flex-shrink:0;color:var(--accent)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
+  <path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
+  <path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
+</svg></span><span><strong>抽水換水</strong>：抽水馬達開關、換水量與週期自訂，可一鍵啟動換水流程。</span></li>
+      <li><span class="feature-icon" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;flex-shrink:0;color:var(--accent)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 22V12m0 0C12 12 7 9 7 5a5 5 0 0 1 10 0c0 4-5 7-5 7z"/>
+  <line x1="7" y1="12" x2="17" y2="12"/>
+</svg></span><span><strong>三組插座</strong>：獨立控制三組智慧插座，狀態即時顯示。</span></li>
+      <li><span class="feature-icon" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;flex-shrink:0;color:var(--accent)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M13 7 9.6 4.4C9 3.9 8.1 4 7.5 4.6l-3.9 3.9c-.6.6-.5 1.5 0 2.1L7 14"/>
+  <path d="m7 14 3.4 2.6c.6.5 1.5.4 2.1-.2l3.9-3.9c.6-.6.5-1.5 0-2.1L13 7"/>
+  <path d="M2 17.5 4.5 20"/><path d="M17.5 2 20 4.5"/>
+  <circle cx="11" cy="11" r="1" fill="currentColor" stroke="none"/>
+  <path d="M21.17 8c.9 2.5.5 5.4-1.17 7.5"/>
+  <path d="M15.5 2.83C18 3.73 20.27 6 21.17 8"/>
+</svg></span><span><strong>ZeroTier 網路</strong>：自動偵測當前 ZeroTier IP 與 Network ID，顯示於儀表板。</span></li>
+      <li><span class="feature-icon" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;flex-shrink:0;color:var(--accent)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+</svg></span><span><strong>YOLO 視覺辨識</strong>：即時影像串流 + 魚隻計數，無攝影機時顯示黑屏。</span></li>
+      <li><span class="feature-icon" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;flex-shrink:0;color:var(--accent)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+</svg></span><span><strong>電能監控</strong>：即時功率(W)與累計用電量(kWh)，支援模擬模式與實體感測兩種。</span></li>
+      <li><span class="feature-icon" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;flex-shrink:0;color:var(--accent)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>
+  <line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+</svg></span><span><strong>操作日誌</strong>：記錄所有操作，可依類別篩選查詢。</span></li>
     </ul>
     <div class="version-tag" style="margin-top:1.5rem">預設帳號: user · 密碼: ttu123</div>
   </div>

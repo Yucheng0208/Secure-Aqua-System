@@ -566,7 +566,10 @@ input[type=time].input-field, input[type=number].input-field { width: auto; }
 
 <!-- TOPBAR -->
 <header id="topbar">
-  <div class="top-brand">AQUA<span>OS</span></div>
+  <div class="top-brand" style="display:flex;align-items:center;gap:0.7rem">
+    <img src="/static/logo.png" alt="AquaOS" style="width:36px;height:36px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(0,212,255,0.5));flex-shrink:0">
+    <span>AQUA<span style="color:var(--accent2)">OS</span></span>
+  </div>
   <div class="top-meta">
     <span><span class="live-dot"></span>即時</span>
     <span>ZeroTier: <span class="zt-ip" id="zt-ip">載入中…</span></span>
@@ -575,8 +578,8 @@ input[type=time].input-field, input[type=number].input-field { width: auto; }
     <span id="clock"></span>
   </div>
   <div class="top-actions">
-    <button class="btn-sm" onclick="refreshZT()">📡 刷新IP</button>
-    <a href="/logout" class="btn-sm">登出</a>
+    <button class="btn-sm" onclick="refreshZT()"style="display:inline-flex;align-items:center;gap:0.4rem"><span style="display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;flex-shrink:0;color:currentColor"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 7 9.6 4.4C9 3.9 8.1 4 7.5 4.6l-3.9 3.9c-.6.6-.5 1.5 0 2.1L7 14"/><path d="m7 14 3.4 2.6c.6.5 1.5.4 2.1-.2l3.9-3.9c.6-.6.5-1.5 0-2.1L13 7"/><path d="M2 17.5 4.5 20"/><path d="M17.5 2 20 4.5"/><circle cx="11" cy="11" r="1" fill="currentColor" stroke="none"/></svg></span> 刷新IP</button>
+    <a href="/logout" class="btn-sm"style="display:inline-flex;align-items:center;gap:0.4rem"><span style="display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;flex-shrink:0;color:currentColor"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span> 登出</a>
   </div>
 </header>
 
@@ -600,7 +603,7 @@ input[type=time].input-field, input[type=number].input-field { width: auto; }
   <div class="grid-4" style="margin-bottom:1.2rem">
     <!-- Room Temp Gauge -->
     <div class="card">
-      <div class="card-title">🌡 室溫</div>
+      <div class="card-title"><span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;flex-shrink:0;color:currentColor"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg></span> 室溫</div>
       <div class="gauge-wrap">
         <svg class="gauge-svg" viewBox="0 0 160 100">
           <path d="M10,90 A70,70 0 0,1 150,90" fill="none" stroke="rgba(0,212,255,0.1)" stroke-width="10" stroke-linecap="round"/>
@@ -616,7 +619,7 @@ input[type=time].input-field, input[type=number].input-field { width: auto; }
     </div>
     <!-- Water Temp Gauge -->
     <div class="card">
-      <div class="card-title">💧 水溫</div>
+      <div class="card-title"><span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;flex-shrink:0;color:currentColor"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></span> 水溫</div>
       <div class="gauge-wrap">
         <svg class="gauge-svg" viewBox="0 0 160 100">
           <path d="M10,90 A70,70 0 0,1 150,90" fill="none" stroke="rgba(0,255,136,0.1)" stroke-width="10" stroke-linecap="round"/>
@@ -632,7 +635,7 @@ input[type=time].input-field, input[type=number].input-field { width: auto; }
     </div>
     <!-- Thermal Gauge -->
     <div class="card">
-      <div class="card-title">🔧 溫控系統</div>
+      <div class="card-title"><span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;flex-shrink:0;color:currentColor"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span> 溫控系統</div>
       <div class="gauge-wrap">
         <svg class="gauge-svg" viewBox="0 0 160 100">
           <path d="M10,90 A70,70 0 0,1 150,90" fill="none" stroke="rgba(255,107,53,0.1)" stroke-width="10" stroke-linecap="round"/>
@@ -667,7 +670,7 @@ input[type=time].input-field, input[type=number].input-field { width: auto; }
   <!-- Status row -->
   <div class="grid-2" style="margin-bottom:1.2rem">
     <div class="card">
-      <div class="card-title">❄️ 製冷狀態</div>
+      <div class="card-title"><span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;flex-shrink:0;color:currentColor"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M20 16l-4-4 4-4M4 8l4 4-4 4M16 4l-4 4-4-4M8 20l4-4 4 4"/></svg></span> 製冷狀態</div>
       <div class="toggle-row">
         <div><div class="toggle-label">製冷系統</div><div class="toggle-sublabel" id="cool-mode-label">--</div></div>
         <div id="cool-toggle" class="toggle" onclick="ctrlToggle('cooling_toggle','cool-toggle')"></div>
@@ -681,7 +684,7 @@ input[type=time].input-field, input[type=number].input-field { width: auto; }
       </div>
     </div>
     <div class="card">
-      <div class="card-title">🔥 加熱狀態</div>
+      <div class="card-title"><span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;flex-shrink:0;color:currentColor"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span> 加熱狀態</div>
       <div class="toggle-row">
         <div><div class="toggle-label">加熱系統</div><div class="toggle-sublabel" id="heat-mode-label">--</div></div>
         <div id="heat-toggle" class="toggle orange" onclick="ctrlToggle('heating_toggle','heat-toggle','orange')"></div>
@@ -698,7 +701,7 @@ input[type=time].input-field, input[type=number].input-field { width: auto; }
 
   <!-- Quick status -->
   <div class="card">
-    <div class="card-title">🚦 系統狀態總覽</div>
+    <div class="card-title"><span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;flex-shrink:0;color:currentColor"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="20" rx="2"/><circle cx="12" cy="7" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="17" r="1.5" fill="currentColor" stroke="none"/></svg></span> 系統狀態總覽</div>
     <div style="display:flex;flex-wrap:wrap;gap:0.8rem" id="status-badges"></div>
   </div>
 </section>
@@ -707,7 +710,7 @@ input[type=time].input-field, input[type=number].input-field { width: auto; }
 <section class="tab-panel" id="tab-temp">
   <div class="grid-2">
     <div class="card">
-      <div class="card-title">❄️ 製冷控制</div>
+      <div class="card-title"><span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;flex-shrink:0;color:currentColor"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M20 16l-4-4 4-4M4 8l4 4-4 4M16 4l-4 4-4-4M8 20l4-4 4 4"/></svg></span> 製冷控制</div>
       <div class="toggle-row">
         <div>
           <div class="toggle-label">製冷系統</div>
@@ -723,11 +726,11 @@ input[type=time].input-field, input[type=number].input-field { width: auto; }
         </div>
       </div>
       <div style="margin-top:1rem;padding:0.8rem;background:rgba(0,0,0,0.3);border-radius:8px;font-size:0.82rem;color:var(--muted)">
-        💡 自動模式：水溫超過 27°C 時自動啟動製冷
+        <span style="display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;flex-shrink:0;color:var(--muted)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="9" y1="18" x2="15" y2="18"/><line x1="10" y1="22" x2="14" y2="22"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg></span> 自動模式：水溫超過 27°C 時自動啟動製冷
       </div>
     </div>
     <div class="card">
-      <div class="card-title">🔥 加熱控制</div>
+      <div class="card-title"><span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;flex-shrink:0;color:currentColor"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span> 加熱控制</div>
       <div class="toggle-row">
         <div>
           <div class="toggle-label">加熱系統</div>
@@ -743,12 +746,12 @@ input[type=time].input-field, input[type=number].input-field { width: auto; }
         </div>
       </div>
       <div style="margin-top:1rem;padding:0.8rem;background:rgba(0,0,0,0.3);border-radius:8px;font-size:0.82rem;color:var(--muted)">
-        💡 自動模式：水溫低於 24°C 時自動啟動加熱
+        <span style="display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;flex-shrink:0;color:var(--muted)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="9" y1="18" x2="15" y2="18"/><line x1="10" y1="22" x2="14" y2="22"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg></span> 自動模式：水溫低於 24°C 時自動啟動加熱
       </div>
     </div>
     <!-- Live temp display -->
     <div class="card">
-      <div class="card-title">🌡️ 即時溫度監控</div>
+      <div class="card-title"><span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;flex-shrink:0;color:currentColor"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg></span> 即時溫度監控</div>
       <div class="grid-3">
         <div style="text-align:center">
           <div style="font-size:0.72rem;color:var(--muted);margin-bottom:0.3rem">室溫</div>
@@ -768,7 +771,7 @@ input[type=time].input-field, input[type=number].input-field { width: auto; }
       </div>
     </div>
     <div class="card">
-      <div class="card-title">📈 溫度趨勢 (最近20筆)</div>
+      <div class="card-title"><span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;flex-shrink:0;color:currentColor"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg></span> 溫度趨勢 (最近20筆)</div>
       <canvas id="temp-chart" height="120" style="width:100%"></canvas>
     </div>
   </div>
@@ -778,7 +781,7 @@ input[type=time].input-field, input[type=number].input-field { width: auto; }
 <section class="tab-panel" id="tab-feeder">
   <div class="grid-2">
     <div class="card">
-      <div class="card-title">🤖 自動投餵</div>
+      <div class="card-title"><span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;flex-shrink:0;color:currentColor"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><circle cx="9" cy="14" r="1.5" fill="currentColor" stroke="none"/><circle cx="15" cy="14" r="1.5" fill="currentColor" stroke="none"/><path d="M9 19v2"/><path d="M15 19v2"/></svg></span> 自動投餵</div>
       <div class="toggle-row">
         <div>
           <div class="toggle-label">自動投餵</div>
@@ -805,7 +808,7 @@ input[type=time].input-field, input[type=number].input-field { width: auto; }
       </div>
     </div>
     <div class="card">
-      <div class="card-title">✋ 手動投餵</div>
+      <div class="card-title"><span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;flex-shrink:0;color:currentColor"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></span> 手動投餵</div>
       <div style="margin-bottom:1rem">
         <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem">本次投餵份量</div>
         <div class="slider-wrap">
@@ -815,7 +818,7 @@ input[type=time].input-field, input[type=number].input-field { width: auto; }
           </div>
         </div>
       </div>
-      <button class="btn green" style="width:100%;padding:0.8rem" onclick="feedManual()">🍤 立即投餵</button>
+      <button class="btn green" style="width:100%;padding:0.8rem" onclick="feedManual()"style="display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;width:100%;padding:0.8rem"><span style="display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;flex-shrink:0;color:currentColor"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></span> 立即投餵</button>
       <div style="margin-top:1rem">
         <div style="font-size:0.72rem;color:var(--muted)">上次投餵</div>
         <div style="font-family:'JetBrains Mono';font-size:0.85rem;color:var(--text)" id="last-feed-time">—</div>
@@ -823,7 +826,7 @@ input[type=time].input-field, input[type=number].input-field { width: auto; }
     </div>
     <!-- XY Pad -->
     <div class="card" style="grid-column:1/-1">
-      <div class="card-title">🕹️ 投餵器座標控制</div>
+      <div class="card-title"><span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;flex-shrink:0;color:currentColor"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M12 12v8"/><path d="M8 20h8"/><circle cx="12" cy="8" r="1.5" fill="currentColor" stroke="none"/></svg></span> 投餵器座標控制</div>
       <div style="display:flex;gap:2rem;flex-wrap:wrap;align-items:flex-start">
         <div>
           <div class="xy-pad" id="xy-pad">
@@ -880,7 +883,7 @@ input[type=time].input-field, input[type=number].input-field { width: auto; }
       </div>
     </div>
     <div class="card">
-      <div class="card-title">⏰ 定時排程</div>
+      <div class="card-title"><span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;flex-shrink:0;color:currentColor"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span> 定時排程</div>
       <div class="toggle-row">
         <div class="toggle-label">開燈時間</div>
         <input type="time" class="input-field" id="light-on-time" value="07:00" style="width:auto">
@@ -889,11 +892,11 @@ input[type=time].input-field, input[type=number].input-field { width: auto; }
         <div class="toggle-label">關燈時間</div>
         <input type="time" class="input-field" id="light-off-time" value="21:00" style="width:auto">
       </div>
-      <button class="btn" style="margin-top:1rem;width:100%" onclick="saveLightSchedule()">💾 儲存排程</button>
+      <button class="btn" style="margin-top:1rem;width:100%" onclick="saveLightSchedule()"style="display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;margin-top:1rem;width:100%"><span style="display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;flex-shrink:0;color:currentColor"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg></span> 儲存排程</button>
     </div>
     <!-- Light Ambience Vis -->
     <div class="card" style="grid-column:1/-1">
-      <div class="card-title">🌅 燈光狀態</div>
+      <div class="card-title"><span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;flex-shrink:0;color:currentColor"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 18a5 5 0 0 0-10 0"/><line x1="12" y1="2" x2="12" y2="9"/><line x1="4.22" y1="10.22" x2="5.64" y2="11.64"/><line x1="1" y1="18" x2="3" y2="18"/><line x1="21" y1="18" x2="23" y2="18"/><line x1="18.36" y1="11.64" x2="19.78" y2="10.22"/><line x1="23" y1="22" x2="1" y2="22"/><polyline points="8 6 12 2 16 6"/></svg></span> 燈光狀態</div>
       <div id="light-vis" style="
         width:100%;height:120px;
         border-radius:10px;
@@ -903,7 +906,7 @@ input[type=time].input-field, input[type=number].input-field { width: auto; }
         font-size:2rem;
         position:relative;overflow:hidden;
       ">
-        <span id="light-icon">🌑</span>
+        <span id="light-icon" style="display:inline-flex;width:48px;height:48px;opacity:0.6;color:var(--muted)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
       </div>
       <div style="display:flex;justify-content:space-between;margin-top:0.5rem;font-size:0.78rem;color:var(--muted)">
         <span>模式: <span id="light-mode-display" style="color:var(--accent)">手動</span></span>
@@ -917,7 +920,7 @@ input[type=time].input-field, input[type=number].input-field { width: auto; }
 <section class="tab-panel" id="tab-water">
   <div class="grid-2">
     <div class="card">
-      <div class="card-title">💧 抽水馬達</div>
+      <div class="card-title"><span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;flex-shrink:0;color:currentColor"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 3"/><path d="M4.93 4.93l14.14 14.14" stroke-dasharray="2 3"/></svg></span> 抽水馬達</div>
       <div class="toggle-row">
         <div>
           <div class="toggle-label">抽水馬達</div>
@@ -933,7 +936,7 @@ input[type=time].input-field, input[type=number].input-field { width: auto; }
       <div style="font-size:0.75rem;color:var(--muted);margin-top:0.5rem;text-align:center">水位示意 (模擬)</div>
     </div>
     <div class="card">
-      <div class="card-title">🔄 換水設定</div>
+      <div class="card-title"><span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;flex-shrink:0;color:currentColor"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span> 換水設定</div>
       <div style="margin-bottom:1rem">
         <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem">換水量 (公升)</div>
         <div class="slider-wrap">
@@ -967,15 +970,15 @@ input[type=time].input-field, input[type=number].input-field { width: auto; }
 <section class="tab-panel" id="tab-camera">
   <div class="grid-2">
     <div class="card" style="grid-column:1/-1">
-      <div class="card-title">🎥 即時影像 (YOLO26)</div>
+      <div class="card-title"><span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;flex-shrink:0;color:currentColor"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></span> 即時影像 (YOLO26)</div>
       <div class="cam-wrap">
         <div class="cam-overlay" id="cam-overlay">
-          <span>📷</span>
+          <span style="display:inline-flex;width:44px;height:44px;opacity:0.4;color:var(--muted)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.8 10.8 23 7v10"/><path d="M1 1l22 22"/><path d="M6.4 6.4A2 2 0 0 0 1 8v12a2 2 0 0 0 2 2h15.6"/><path d="M9.4 5H15a2 2 0 0 1 2 2v2.6"/></svg></span>
           <div>尚未連接攝影機</div>
           <div style="font-size:0.75rem">啟用 YOLO 辨識後可見魚隻計數</div>
         </div>
         <div class="cam-badge">LIVE</div>
-        <div class="fish-count-badge" id="fish-count-badge">🐟 -- 隻</div>
+        <div class="fish-count-badge" id="fish-count-badge"style="display:inline-flex;align-items:center;gap:0.4rem"><span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;flex-shrink:0;color:var(--accent2)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12 C3 12 1 9 1 7 C4 7 7 8.5 9 10"/><path d="M9 10 C10 8 12 6 16 5 C18 9 18 15 16 19 C12 18 10 16 9 14"/><path d="M9 14 C7 15.5 4 17 1 17 C1 15 3 12 3 12"/><circle cx="16" cy="10" r="1" fill="currentColor" stroke="none"/></svg></span> <span id="fish-count-num">--</span> 隻</div>
       </div>
       <div style="display:flex;gap:1rem;margin-top:1rem;flex-wrap:wrap;align-items:center">
         <div class="toggle-row" style="flex:1">
@@ -995,7 +998,7 @@ input[type=time].input-field, input[type=number].input-field { width: auto; }
 <section class="tab-panel" id="tab-power">
   <div class="grid-2">
     <div class="card">
-      <div class="card-title">⚡ 即時功率</div>
+      <div class="card-title"><span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;flex-shrink:0;color:currentColor"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span> 即時功率</div>
       <div class="stat-row" style="margin-bottom:0.5rem">
         <span class="stat-big" id="power-w-big" style="color:var(--warn)">--</span>
         <span class="stat-unit">W</span>
@@ -1008,7 +1011,7 @@ input[type=time].input-field, input[type=number].input-field { width: auto; }
       </div>
     </div>
     <div class="card">
-      <div class="card-title">📊 累計用電</div>
+      <div class="card-title"><span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;flex-shrink:0;color:currentColor"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg></span> 累計用電</div>
       <div class="stat-row">
         <span class="stat-big" id="power-kwh-big" style="color:var(--accent2)">--</span>
         <span class="stat-unit">kWh</span>
@@ -1018,7 +1021,7 @@ input[type=time].input-field, input[type=number].input-field { width: auto; }
       </div>
     </div>
     <div class="card" style="grid-column:1/-1">
-      <div class="card-title">📈 功率趨勢</div>
+      <div class="card-title"><span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;flex-shrink:0;color:currentColor"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg></span> 功率趨勢</div>
       <canvas id="power-chart" height="100" style="width:100%"></canvas>
     </div>
   </div>
@@ -1421,7 +1424,7 @@ input[type=time].input-field, input[type=number].input-field { width: auto; }
         <div class="filter-btn" onclick="filterLog('帳號',this)">帳號</div>
         <div class="filter-btn" onclick="filterLog('視覺',this)">視覺</div>
       </div>
-      <button class="btn-sm" onclick="loadLogs(currentLogFilter)">🔄 刷新</button>
+      <button class="btn-sm" onclick="loadLogs(currentLogFilter)"style="display:inline-flex;align-items:center;gap:0.4rem"><span style="display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;flex-shrink:0;color:currentColor"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span> 刷新</button>
     </div>
     <div style="overflow-x:auto">
       <table class="log-table">
@@ -1545,7 +1548,7 @@ function updateUI(data) {
 
   // Water temp status
   const wt = data.water_temp;
-  let wsLabel = wt < 22 ? '⬇ 偏低' : wt > 28 ? '⬆ 偏高' : '✓ 正常';
+  let wsLabel = wt < 22 ? '↓ 偏低' : wt > 28 ? '↑ 偏高' : '正常';
   setText('water-temp-status', wsLabel);
 
   // Cooling
@@ -1583,7 +1586,7 @@ function updateUI(data) {
 
   // Light
   setToggle('light-toggle', data.light_on);
-  setText('light-status-label', data.light_on ? '✓ 燈光開啟' : '已關閉');
+  setText('light-status-label', data.light_on ? '燈光開啟' : '已關閉');
   setText('light-state-display', data.light_on ? '開啟' : '關閉');
   setText('light-mode-display', {manual:'手動',auto:'自動',scheduled:'排程'}[data.light_mode]);
   updateLightVis(data.light_on, data.light_mode);
@@ -1606,7 +1609,7 @@ function updateUI(data) {
   // YOLO
   setToggle('yolo-toggle', data.yolo_active, 'green');
   setText('yolo-status', '辨識: ' + (data.yolo_active ? '啟用中' : '停用'));
-  setText('fish-count-badge', '🐟 ' + (data.yolo_active ? data.fish_count + ' 隻' : '-- 隻'));
+  setText('fish-count-badge', data.fish_count + ' 隻');
 
   // Feeder auto
   setToggle('feeder-auto-toggle', data.feeder_auto, 'green');
@@ -1655,10 +1658,10 @@ function updateLightVis(on, mode) {
   if(!vis) return;
   if(on) {
     vis.style.background = 'radial-gradient(ellipse at center, rgba(255,220,100,0.6), rgba(255,180,0,0.2), rgba(0,0,0,0.8))';
-    icon.textContent = '☀️';
+    icon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`;
   } else {
     vis.style.background = '#000';
-    icon.textContent = mode === 'auto' ? '🌙' : '🌑';
+    icon.innerHTML = mode === 'auto' ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>` : `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
   }
 }
 
@@ -1673,7 +1676,7 @@ function ctrl(action, value) {
 
 function ctrlToggle(action, toggleId, color) {
   ctrl(action).then(d => {
-    showToast('✓ ' + action.replace('_toggle','').replace('_',' '));
+    showToast('OK: ' + action.replace('_toggle','').replace('_',' '));
   });
 }
 
@@ -1699,7 +1702,7 @@ function ctrlOutlet(n) {
 function feedManual() {
   const amt = parseInt(document.getElementById('manual-feeder-slider').value);
   ctrl('feed_manual', amt).then(() => {
-    showToast('✓ 投餵 '+amt+' 份');
+    showToast('投餵 '+amt+' 份');
     const now = new Date().toLocaleTimeString('zh-TW');
     setText('last-feed-time', now);
   });
@@ -1730,7 +1733,7 @@ function renderScheduleTags() {
   const el = document.getElementById('feeder-schedule-tags');
   if(!el) return;
   el.innerHTML = feederSchedules.map(t => `
-    <span class="schedule-tag">${t} <button onclick="removeSchedule('${t}')">✕</button></span>
+    <span class="schedule-tag">${t} <button onclick="removeSchedule('${t}')">x</button></span>
   `).join('');
 }
 
