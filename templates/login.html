@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AquaOS · 智慧魚缸登入</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --deep: #020d18;
+  --mid: #041c2e;
+  --surface: #062438;
+  --accent: #00d4ff;
+  --accent2: #00ff88;
+  --warn: #ff6b35;
+  --text: #c8e8f4;
+  --muted: #4a7a99;
+}
+
+body {
+  font-family: 'Noto Sans TC', sans-serif;
+  background: var(--deep);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Animated bubbles */
+.bubble-bg {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+}
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(0,212,255,0.15), transparent 70%);
+  animation: floatUp linear infinite;
+}
+@keyframes floatUp {
+  0% { transform: translateY(110vh) scale(0.8); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+}
+
+/* Grid lines */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: 
+    linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none; z-index: 0;
+}
+
+.login-wrap {
+  position: relative; z-index: 10;
+  width: min(420px, 92vw);
+}
+
+.brand {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+.brand-logo {
+  width: 72px; height: 72px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,212,255,0.2), transparent);
+  border: 2px solid var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem;
+  box-shadow: 0 0 30px rgba(0,212,255,0.4);
+  animation: pulse 3s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { box-shadow: 0 0 20px rgba(0,212,255,0.4); }
+  50% { box-shadow: 0 0 50px rgba(0,212,255,0.8); }
+}
+.brand h1 {
+  font-family: 'Orbitron', monospace;
+  font-size: 2rem; font-weight: 900;
+  color: var(--accent);
+  letter-spacing: 4px;
+  text-shadow: 0 0 20px rgba(0,212,255,0.5);
+}
+.brand p {
+  color: var(--muted);
+  font-size: 0.82rem;
+  margin-top: 0.3rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.card {
+  background: rgba(6,36,56,0.85);
+  border: 1px solid rgba(0,212,255,0.25);
+  border-radius: 16px;
+  padding: 2.5rem 2rem;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 0 60px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.05);
+}
+
+.form-group { margin-bottom: 1.4rem; }
+label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.78rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+input {
+  width: 100%;
+  background: rgba(2,13,24,0.8);
+  border: 1px solid rgba(0,212,255,0.2);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  color: var(--text);
+  font-family: 'Orbitron', monospace;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 15px rgba(0,212,255,0.2);
+}
+
+.btn-login {
+  width: 100%;
+  background: linear-gradient(135deg, rgba(0,212,255,0.15), rgba(0,255,136,0.1));
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 0.85rem;
+  color: var(--accent);
+  font-family: 'Orbitron', monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 0.5rem;
+}
+.btn-login:hover {
+  background: rgba(0,212,255,0.2);
+  box-shadow: 0 0 25px rgba(0,212,255,0.4);
+  transform: translateY(-1px);
+}
+.btn-login:active { transform: translateY(0); }
+
+.error-msg {
+  background: rgba(255,107,53,0.1);
+  border: 1px solid rgba(255,107,53,0.4);
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  color: var(--warn);
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.hint {
+  text-align: center;
+  margin-top: 1.5rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.hint a {
+  color: var(--accent2);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.modal-overlay.active { display: flex; }
+.modal {
+  background: var(--surface);
+  border: 1px solid rgba(0,212,255,0.3);
+  border-radius: 16px;
+  padding: 2rem;
+  width: min(500px, 90vw);
+  max-height: 80vh;
+  overflow-y: auto;
+  position: relative;
+}
+.modal h2 {
+  font-family: 'Orbitron', monospace;
+  color: var(--accent);
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  margin-bottom: 1.5rem;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.modal-close {
+  position: absolute; top: 1rem; right: 1rem;
+  background: none; border: none;
+  color: var(--muted); font-size: 1.3rem; cursor: pointer;
+}
+.modal-close:hover { color: var(--text); }
+
+.feature-list { list-style: none; }
+.feature-list li {
+  display: flex; align-items: flex-start; gap: 0.8rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(0,212,255,0.08);
+  color: var(--text);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.feature-list li:last-child { border: none; }
+.feature-icon {
+  font-size: 1.2rem; min-width: 1.6rem;
+  text-align: center; margin-top: 0.1rem;
+}
+
+.version-tag {
+  text-align: center;
+  margin-top: 1rem;
+  font-family: 'Orbitron', monospace;
+  font-size: 0.7rem;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+</style>
+</head>
+<body>
+
+<div class="bubble-bg" id="bubbles"></div>
+
+<div class="login-wrap">
+  <div class="brand">
+    <div class="brand-logo">🐟</div>
+    <h1>AQUA OS</h1>
+    <p>Intelligent Aquarium System · ZeroTier</p>
+  </div>
+
+  <div class="card">
+    {% if error %}
+    <div class="error-msg">⚠ {{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+      <div class="form-group">
+        <label>帳號 USERNAME</label>
+        <input type="text" name="username" placeholder="user" autocomplete="off" required>
+      </div>
+      <div class="form-group">
+        <label>密碼 PASSWORD</label>
+        <input type="password" name="password" placeholder="••••••" required>
+      </div>
+      <button type="submit" class="btn-login">ENTER SYSTEM →</button>
+    </form>
+
+    <div class="hint">
+      <a onclick="document.getElementById('infoModal').classList.add('active')">📋 查看系統功能說明</a>
+    </div>
+  </div>
+  <div class="version-tag">AQUA OS v2.6 · POWERED BY ZEROTIER</div>
+</div>
+
+<!-- Info Modal -->
+<div class="modal-overlay" id="infoModal">
+  <div class="modal">
+    <button class="modal-close" onclick="document.getElementById('infoModal').classList.remove('active')">✕</button>
+    <h2>🐠 AquaOS 系統功能說明</h2>
+    <ul class="feature-list">
+      <li><span class="feature-icon">🌡️</span><span><strong>環境監控</strong>：即時顯示室溫、水溫、溫控系統溫度，搭配賽車儀表板視覺化呈現。</span></li>
+      <li><span class="feature-icon">❄️</span><span><strong>溫度控制</strong>：製冷與加熱各自支援手動／自動兩種模式，自動模式依水溫閾值觸發。</span></li>
+      <li><span class="feature-icon">💡</span><span><strong>燈光管理</strong>：手動開關、定時排程（自訂開燈/關燈時間）、自動感光模式三種。</span></li>
+      <li><span class="feature-icon">🍤</span><span><strong>自動投餵</strong>：定時（可多組排程）+ 定量，也可手動指定份量，並透過滑竿控制投餵器 X/Y 座標。</span></li>
+      <li><span class="feature-icon">🌊</span><span><strong>抽水換水</strong>：抽水馬達開關、換水量與週期自訂，可一鍵啟動換水流程。</span></li>
+      <li><span class="feature-icon">🔌</span><span><strong>三組插座</strong>：獨立控制三組智慧插座，狀態即時顯示。</span></li>
+      <li><span class="feature-icon">📡</span><span><strong>ZeroTier 網路</strong>：自動偵測當前 ZeroTier IP 與 Network ID，顯示於儀表板。</span></li>
+      <li><span class="feature-icon">🎥</span><span><strong>YOLO 視覺辨識</strong>：即時影像串流 + 魚隻計數，無攝影機時顯示黑屏。</span></li>
+      <li><span class="feature-icon">⚡</span><span><strong>電能監控</strong>：即時功率(W)與累計用電量(kWh)，支援模擬模式與實體感測兩種。</span></li>
+      <li><span class="feature-icon">📋</span><span><strong>操作日誌</strong>：記錄所有操作，可依類別篩選查詢。</span></li>
+    </ul>
+    <div class="version-tag" style="margin-top:1.5rem">預設帳號: user · 密碼: ttu123</div>
+  </div>
+</div>
+
+<script>
+// Generate bubbles
+const bg = document.getElementById('bubbles');
+for (let i = 0; i < 18; i++) {
+  const b = document.createElement('div');
+  b.className = 'bubble';
+  const size = 20 + Math.random() * 60;
+  b.style.cssText = `
+    width:${size}px; height:${size}px;
+    left:${Math.random()*100}%;
+    bottom:-${size}px;
+    animation-duration:${8+Math.random()*12}s;
+    animation-delay:${Math.random()*10}s;
+  `;
+  bg.appendChild(b);
+}
+
+// Close modal on overlay click
+document.getElementById('infoModal').addEventListener('click', function(e) {
+  if (e.target === this) this.classList.remove('active');
+});
+</script>
+</body>
+</html>
